@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="https://jakarta.ee/xml/ns/jakartaee"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+             https://jakarta.ee/xml/ns/jakartaee/application_8.xsd"
+             version="8">
+
+    <display-name>ImmoCM</display-name>
+
+    <module>
+        <ejb>immo-cm-backend-1.0.0-SNAPSHOT.jar</ejb>
+    </module>
+    <module>
+        <web>
+            <web-uri>immo-cm-frontend-1.0.0-SNAPSHOT.war</web-uri>
+            <context-root>/immo-cm</context-root>
+        </web>
+    </module>
+</application>

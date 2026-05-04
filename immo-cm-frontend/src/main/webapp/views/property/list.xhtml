@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head><title>Biens immobiliers — ImmoCM</title></h:head>
+<h:body>
+    <h:form id="propertyForm">
+        <p:dataTable var="prop" value="#{propertyController.properties}"
+                     paginator="true" rows="15">
+            <f:facet name="header">Liste des biens</f:facet>
+            <p:column headerText="Titre">      <h:outputText value="#{prop.title}"/></p:column>
+            <p:column headerText="Type">       <h:outputText value="#{prop.type}"/></p:column>
+            <p:column headerText="Ville">      <h:outputText value="#{prop.city}"/></p:column>
+            <p:column headerText="Prix (FCFA)">
+                <h:outputText value="#{prop.priceXAF}">
+                    <f:convertNumber type="currency" currencySymbol="FCFA " groupingUsed="true" locale="fr"/>
+                </h:outputText>
+            </p:column>
+            <p:column headerText="Statut">     <h:outputText value="#{prop.status}"/></p:column>
+            <p:column headerText="Actions">
+                <p:commandButton icon="pi pi-pencil" update="propertyForm"
+                                 action="#{propertyController.prepareEdit(prop)}"/>
+                <p:commandButton icon="pi pi-trash"  update="propertyForm"
+                                 action="#{propertyController.deleteProperty(prop.id)}"
+                                 onclick="return confirm('Supprimer ce bien ?')"/>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+</h:body>
+</html>
