@@ -7,7 +7,13 @@
     <persistence-unit name="immoCmPU" transaction-type="JTA">
         <jta-data-source>java:app/jdbc/ImmoCmDS</jta-data-source>
         <properties>
-            <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+            <!--
+                Stratégie de génération du schéma :
+                  - "drop-and-create" pour le développement (recrée les tables à chaque déploiement)
+                  - "none" pour la production (gérer les migrations manuellement ou via Flyway/Liquibase)
+            -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+            <property name="eclipselink.target-database"   value="PostgreSQL"/>
             <property name="eclipselink.logging.level"     value="FINE"/>
             <property name="eclipselink.logging.level.sql" value="FINE"/>
         </properties>
